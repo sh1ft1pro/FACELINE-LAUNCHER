@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FACELINE LAUNCHER — Соревновательный 5v5 Matchmaking</title>
+    <link rel="icon" type="image/jpeg" href="faceline_logo.jpg">
+    <style>
+        :root {
+            --bg: #0e0f12;
+            --top: #14161b;
+            --card: #181b21;
+            --row: #1e222a;
+            --border: #2e333e;
+            --orange: #ff5500;
+            --orange-hover: #ff6c19;
+            --green: #22c55e;
+            --yellow: #facc15;
+            --red: #ef4444;
+            --text: #f0f2f6;
+            --muted: #8a92a0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Шапка */
+        header {
+            background-color: var(--top);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--orange);
+        }
+
+        .brand img {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            border: 1px solid var(--orange);
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-btn {
+            background-color: var(--orange);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background 0.15s;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--orange-hover);
+        }
+
+        /* Главный экран (Hero) */
+        .hero {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 90px 24px 70px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--row);
+            border: 1px solid var(--border);
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 22px;
+            letter-spacing: 0.8px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            line-height: 1.15;
+        }
+
+        .hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 38px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .download-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background-color: var(--orange);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 800;
+            padding: 18px 44px;
+            border-radius: 6px;
+            border: 1px solid #ff7a33;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .btn-download:hover {
+            background-color: var(--orange-hover);
+            transform: translateY(-1px);
+        }
+
+        .download-meta {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .download-meta span {
+            color: var(--green);
+        }
+
+        /* Секции */
+        section {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 64px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 36px;
+        }
+
+        /* Сетка функций */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 24px;
+        }
+
+        .card:hover {
+            border-color: var(--orange);
+        }
+
+        .card-tag {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Как проходит матч (4 шага) */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .step-card {
+            background-color: var(--row);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 22px;
+        }
+
+        .step-num {
+            display: inline-block;
+            background-color: var(--orange);
+            color: #fff;
+            font-weight: 900;
+            font-size: 13px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .step-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Таблица уровней ELO */
+        .elo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .elo-item {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .elo-item.highlight {
+            border: 2px solid var(--orange);
+            background-color: var(--row);
+        }
+
+        .lvl-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+            border: 2px solid currentColor;
+        }
+
+        .elo-range {
+            text-align: right;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .elo-range small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Футер и копирайты */
+        footer {
+            background-color: var(--top);
+            padding: 40px 24px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .footer-col h5 {
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .footer-disclaimer {
+            max-width: 1140px;
+            margin: 24px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 32px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ВЕРХНЯЯ НАВИГАЦИЯ -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <img src="faceline_logo.jpg" alt="FACELINE" onerror="this.style.display='none'">
+                <span>FACELINE LAUNCHER</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#features">ФУНКЦИИ</a>
+                <a href="#workflow">КАК ИГРАТЬ</a>
+                <a href="#elo">РЕЙТИНГ ELO</a>
+                <a href="#github-repo" id="nav-repo-link" target="_blank">GITHUB</a>
+            </nav>
+            <a href="#download" class="nav-btn js-download-exe">СКАЧАТЬ .EXE</a>
+        </div>
+    </header>
+
+    <!-- ЦЕНТРАЛЬНЫЙ БЛОК С КНОПКОЙ СКАЧИВАНИЯ -->
+    <div class="hero" id="download">
+        <div class="badge">5v5 COMPETITIVE MATCHMAKING PLATFORM • WINDOWS</div>
+        <h1>ИГРАЙ <span>5v5</span> НА ПЛАТФОРМЕ<br>FACELINE LAUNCHER</h1>
+        <p>
+            Единый клиент для проведения соревновательных матчей: автоматический подбор 10 игроков,
+            выбор капитана лобби, облачная синхронизация профиля, официальная шкала ELO и полноценная модерация.
+        </p>
+
+        <div class="download-box">
+            <a href="#" class="btn-download js-download-exe" id="main-download-btn">
+                ⬇ СКАЧАТЬ FACELINE LAUNCHER (.EXE)
+            </a>
+            <div class="download-meta">
+                <span>● ONLINE</span> &nbsp;•&nbsp; Версия v1.0 Release &nbsp;•&nbsp; Windows 10 / 11 (x64) &nbsp;•&nbsp; Без установки (Single .exe)
+            </div>
+        </div>
+    </div>
+
+    <!-- ВСЕ ФУНКЦИИ ЛАУНЧЕРА -->
+    <section id="features">
+        <h2 class="section-title">ВОЗМОЖНОСТИ ПЛАТФОРМЫ</h2>
+        <p class="section-sub">Всё необходимое для запуска кастомных лиг и миксов в одном окне.</p>
+
+        <div class="grid-3">
+            <div class="card">
+                <span class="card-tag">MATCHMAKING 5v5</span>
+                <h3>Очередь на 10 игроков</h3>
+                <p>
+                    Игроки заходят в единую облачную очередь. Как только набирается 10 из 10 участников,
+                    система перемешивает состав, формирует 2 команды по 5 человек и открывает матч-рум.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">LOBBY HOSTING</span>
+                <h3>Система капитана лобби</h3>
+                <p>
+                    Платформа случайным образом назначает капитана матча. Капитан публикует ссылку и пароль
+                    от сервера для всех 10 игроков, а после завершения игры фиксирует итоговый счёт.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">CLOUD SYNC</span>
+                <h3>Облачная база данных</h3>
+                <p>
+                    Аккаунты, ELO, история матчей, очередь и статусы блокировок хранятся в облаке PostgreSQL / Supabase.
+                    Рядом с .exe не создаются локальные файлы — прогресс доступен с любого ПК.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">FACEIT ELO SYSTEM</span>
+                <h3>Рейтинг и уровни 1–10</h3>
+                <p>
+                    Каждый новый игрок при регистрации получает 1000 ELO и 4 уровень. За победу начисляется +25 ELO,
+                    за поражение списывается -25 ELO с автоматическим пересчётом винрейта.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">PROFILES & HISTORY</span>
+                <h3>Профили и статистика</h3>
+                <p>
+                    Просмотр профиля любого игрока платформы: текущий ELO, уровень, количество сыгранных матчей,
+                    процент побед и подробная история последних игр с изменением рейтинга.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">ADMIN & MODERATION</span>
+                <h3>Панель администраторов</h3>
+                <p>
+                    Гибкая система ролей: выдача админок, временные баны (в минутах, часах или днях) и перманентные блокировки,
+                    разбан, кик игроков из очереди, ручная корректировка ELO и отмена матчей с откатом рейтинга.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАК ПРОХОДИТ МАТЧ -->
+    <section id="workflow">
+        <h2 class="section-title">КАК ПРОХОДИТ МАТЧ</h2>
+        <p class="section-sub">От запуска клиента до начисления ELO за 4 простых шага.</p>
+
+        <div class="steps">
+            <div class="step-card">
+                <span class="step-num">ШАГ 01</span>
+                <h4>Вход и регистрация</h4>
+                <p>Запусти FACELINE LAUNCHER.exe, создай аккаунт за 5 секунд и сразу получи стартовые 1000 ELO (4 LVL).</p>
+            </div>
+            <div class="step-card">
+                <span class="step-num">ШАГ 02</span>
+                <h4>Поиск игры (10/10)</h4>
+                <p>Нажми «НАЙТИ МАТЧ» во вкладке «ИГРАТЬ». Как только в слотах соберётся 10 человек, матч запустится автоматически.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-num">ШАГ 03</span>
+                <h4>Подключение к серверу</h4>
+                <p>Капитан вставляет ссылку и пароль от лобби. Остальные 9 игроков копируют данные или открывают сервер в один клик.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-num">ШАГ 04</span>
+                <h4>Итог и обновление ELO</h4>
+                <p>Капитан вводит финальный счёт. Победители получают +25 ELO, а матч записывается в историю профилей.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ШКАЛА УРОВНЕЙ -->
+    <section id="elo">
+        <h2 class="section-title">ШКАЛА УРОВНЕЙ FACELINE</h2>
+        <p class="section-sub">Соответствие очков рейтинга ELO уровням платформы.</p>
+
+        <div class="elo-grid">
+            <div class="elo-item">
+                <div class="lvl-badge" style="color: #a0a8b4;">1</div>
+                <div class="elo-range">100 – 500<small>LVL 1</small></div>
+            </div>
+            <div class="elo-item">
+                <div class="lvl-badge" style="color: #22c55e;">2</div>
+                <div class="elo-range">501 – 750<small>LVL 2</small></div>
+            </div>
+            <div class="elo-item">
+                <div class="lvl-badge" style="color: #22c55e;">3</div>
+                <div class="elo-range">751 – 900<small>LVL 3</small></div>
+            </div>
+            <div class="elo-item highlight">
+                <div class="lvl-badge" style="color: #facc15;">4</div>
+                <div class="elo-range">901 – 1050<small>СТАРТ: 1000 ELO</small></div>
+            </div>
+            <div class="elo-item">
+                <div class="lvl-badge" style="color: #facc15;">5</div>
+                <div class="elo-range">1051 – 1200<small>LVL 5</small></div>
+            </div>
+            <div class="elo-item">
+                <div class="lvl-badge" style="color: #facc15;">6</div>
+                <div class="elo-range">1201 – 1350<small>LVL 6</small></div>
+            </div>
+            <div class="elo-item">
+                <div class="lvl-badge" style="color: #facc15;">7</div>
+                <div class="elo-range">1351 – 1530<small>LVL 7</small></div>
+            </div>
+            <div class="elo-item">
+                <div class="lvl-badge" style="color: #ff5500;">8</div>
+                <div class="elo-range">1531 – 1750<small>LVL 8</small></div>
+            </div>
+            <div class="elo-item">
+                <div class="lvl-badge" style="color: #ff5500;">9</div>
+                <div class="elo-range">1751 – 2000<small>LVL 9</small></div>
+            </div>
+            <div class="elo-item">
+                <div class="lvl-badge" style="color: #ef4444;">10</div>
+                <div class="elo-range">2001+<small>MAX LEVEL</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ И КОПИРАЙТЫ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h5>FACELINE LAUNCHER</h5>
+                <p>© 2026 FACELINE Project (sh1ft1pro). Все права защищены.</p>
+                <p>Соревновательная платформа для проведения 5v5 матчей.</p>
+            </div>
+            <div class="footer-col">
+                <h5>РЕЛИЗ И ЗАГРУЗКА</h5>
+                <p><a href="#" class="js-download-exe" style="color: var(--orange); font-weight: 700;">Скачать FACELINE LAUNCHER.exe (Windows)</a></p>
+                <p><a href="#" id="footer-repo-link" target="_blank">Открыть репозиторий на GitHub</a></p>
+            </div>
+        </div>
+        <div class="footer-disclaimer">
+            FACELINE LAUNCHER является независимым фанатским проектом и не аффилирован, не спонсируется и не связан с Valve Corporation, Counter-Strike 2 или FACEIT Ltd. Все торговые марки принадлежат их законным владельцам.
+        </div>
+    </footer>
+
+    <!-- АВТОМАТИЧЕСКАЯ ПРИВЯЗКА ССЫЛКИ НА .EXE ИЗ GITHUB RELEASES -->
+    <script>
+        // УКАЖИ СВОЙ НИК НА GITHUB И НАЗВАНИЕ РЕПОЗИТОРИЯ:
+        const GITHUB_USER = "sh1ft1pro";
+        const GITHUB_REPO = "FACELINE-LAUNCHER";
+        const EXE_FILENAME = "FACELINE.LAUNCHER.exe"; // Имя файла в GitHub Releases (GitHub заменяет пробелы на точки)
+
+        const repoUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}`;
+        const directDownloadUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/latest/download/${EXE_FILENAME}`;
+
+        document.getElementById("nav-repo-link").href = repoUrl;
+        document.getElementById("footer-repo-link").href = repoUrl;
+
+        document.querySelectorAll(".js-download-exe").forEach(btn => {
+            btn.href = directDownloadUrl;
+        });
+    </script>
+</body>
+</html>
